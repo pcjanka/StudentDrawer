@@ -1,0 +1,35 @@
+﻿<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:models="clr-namespace:DrawingANumber.Models"
+             x:Class="DrawingANumber.Views.StudentsPage"
+             Title="Uczniowie">
+
+    <ScrollView BackgroundColor="#FFF7FB">
+        <VerticalStackLayout Spacing="10" StyleClass="pagePadding">
+
+            <Label x:Name="ClassLabel"
+               StyleClass="titleLabel"/>
+
+            <CollectionView x:Name="StudentsCollectionView"
+                ItemsSource="{Binding Students}"
+                SelectionMode="None">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="models:Student">
+                        <HorizontalStackLayout StyleClass="listItem" Spacing="10">
+                            <Label Text="{Binding Number, StringFormat='{}{0}.'}" FontSize="20" WidthRequest="40"/>
+                            <Label Text="{Binding Name}" FontSize="20"/>
+                            <Button Text="Edytuj" Clicked="EditStudent_Clicked" StyleClass="editBtn"/>
+                            <Button Text="Usuń" Clicked="DeleteStudent_Clicked" StyleClass="dangerBtn"/>
+                        </HorizontalStackLayout>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+
+            <Button Text="Dodaj ucznia" Clicked="AddStudent_Clicked" StyleClass="primaryBtn"/>
+            <Button Text="Losuj ucznia" Clicked="DrawStudent_Clicked" StyleClass="primaryBtn"/>
+            <Label x:Name="ResultLabel"
+               HorizontalOptions="Center"/>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

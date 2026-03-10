@@ -1,0 +1,36 @@
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:models="clr-namespace:DrawingANumber.Models"
+             x:Class="DrawingANumber.Views.ClassesPage"
+             x:DataType="models:AllClasses"
+             Title="Klasy">
+
+    <ScrollView BackgroundColor="#FFF7FB">
+        <VerticalStackLayout Margin="20" Spacing="10" StyleClass="pagePadding" BackgroundColor="Transparent">
+
+            <CollectionView x:Name="ClassesCollection"
+                ItemsSource="{Binding Classes}"
+                SelectionMode="Single"
+                SelectionChanged="Class_Selected">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="models:ClassList">
+                        <Label Text="{Binding ClassName}"
+                               StyleClass="classLabel"
+                           />
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+            <Button Text="Dodaj klasę"
+                StyleClass="primaryBtn"
+                Clicked="AddClass_Clicked"/>
+
+            <Button Text="Losuj szczęśliwy numerek"
+                StyleClass="primaryBtn"
+                Clicked="Lucky_Clicked"/>
+
+            <Label x:Name="LuckyNumberLabel"
+                Text="Szczęśliwy numerek: -"/>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
